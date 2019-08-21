@@ -1,4 +1,3 @@
-# First Run Config
 The first time you set up the container you're going to need to do the following
 
 ## AWS Config
