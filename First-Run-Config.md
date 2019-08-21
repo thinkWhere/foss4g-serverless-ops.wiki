@@ -13,7 +13,6 @@ You will need to create a ```docker.aws``` directory one level above where you c
 ```
 docker.aws
 ----credentials
-foss4-ops
 ```
 
 ### Add credentials file
