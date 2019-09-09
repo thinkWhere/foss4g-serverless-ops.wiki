@@ -44,3 +44,15 @@ Finally we need to push our container to the cloud:
 * Copy and paste the output and run it on the command line we can login to AWS ECR
 * Finally we can push the image to AWS
 * `docker push YOUR-ACCOUNT-ID.dkr.ecr.us-east-1.amazonaws.com/fargate-hello:latest`
+
+### 6. Destroying our app when we're finished
+We can remove all infrastructure by running the following
+
+```
+cd /ops/terraform/apps/fargate_hello
+terraform destroy
+cd /ops/terraform/global/iam
+terraform destroy
+cd /ops/terraform/global/vpc
+terraform destroy
+```
