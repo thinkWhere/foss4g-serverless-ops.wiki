@@ -2,7 +2,7 @@ The first time you set up the container you're going to need to do the following
 
 ## AWS Config
 ### IAM Credentials
-You will need to manually setup an AWS user for Terraform, with sufficient permissions to create the necessary infrastructure.  The simplest approach is to create a Terraform user who is a member of the *AdministratorAccess* Group, otherwise you'll need to add permissions for all services individually.
+You will need to manually setup an AWS user for Terraform, with sufficient permissions to create the necessary infrastructure.  The simplest approach is to create a Terraform user who is a member of the **AdministratorAccess** Group, otherwise you'll need to add permissions for all services individually.
 
 ### Versioned S3 Bucket for tfstate
 You will also need to manually create a S3 bucket to maintain the terraform state. It is best practice to ensure you enable versioning on the bucket so you can revert to previous versions in DR situations.
