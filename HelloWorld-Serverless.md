@@ -10,6 +10,14 @@ tfinit
 terraform apply
 ```
 
+### 2. Creating IAM Credentials
+Our app is going to need permissions to setup and use our serverless infrastructure on Amazon Fargate, here we just create the necessary roles and policies
+```
+cd /ops/terraform/global/iam
+tfinit
+terraform apply
+```
+
 
 ## Manually pushing the app to AWS ECR
 
