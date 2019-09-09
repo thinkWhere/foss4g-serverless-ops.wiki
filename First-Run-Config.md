@@ -1,13 +1,12 @@
 The first time you set up the container you're going to need to do the following
 
-## AWS Config
 ### 1. Create Terraform User (IAM)
 You will need to manually setup an AWS user for Terraform, with sufficient permissions to create the necessary infrastructure.  The simplest approach is to create a Terraform user who is a member of the **AdministratorAccess** Group, otherwise you'll need to add permissions for all services individually.
 
 ### 2. Create a S3 Bucket for Terraform State
 You will also need to manually create a **versioned** S3 bucket to maintain the terraform state. It is best practice to ensure you enable versioning on the bucket so you can revert to previous versions in DR situations.
 
-## 3. Create a local docker.aws dir
+### 3. Create a local docker.aws dir
 You will need to create a ```docker.aws``` directory one level above where you cloned the repo.  This ensures credentials don't get committed to git, but the ```docker-compose.yml``` file knows where to expect them, eg:
 
 ```
