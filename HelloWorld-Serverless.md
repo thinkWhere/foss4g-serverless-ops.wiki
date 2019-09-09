@@ -19,6 +19,7 @@ terraform apply
 ```
 
 ## Setting up the HelloWorld app
+### 3. Setup the Serverless Environment
 We now need to create the infrastructure for our app to sit on
 ```
 cd /ops/terraform/apps/fargate_hello
@@ -26,8 +27,10 @@ tfinit
 terraform apply
 ```
 
+### 5. Building our container
+The container app 
 
-## Manually pushing the app to AWS ECR
+### 4. Manually pushing up our container
 
 * Run the `apps/fargate_hello` terraform script.  This will create a new ECR Repo to host the container
 * The output of the container will include the URL of the ECR repo eg `YOUR-ACCOUNT-ID.dkr.ecr.us-east-1.amazonaws.com/fargate-hello`
