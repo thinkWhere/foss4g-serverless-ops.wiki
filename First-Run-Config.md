@@ -40,19 +40,22 @@ Finally we need to setup environment specific vars that you don't want to commit
 db_appsstaging_pass = YourPasswordHere
 ```
 
+### 4. Set your local bucket name and region
+Our terraform app ships with a small shell script to that allows you to set your local bucket and region.  So open `ops/setenv.sh`.  At the top of the script you can see the following lines, set them to bucket and region you set-up above:
+
+```
+REGION="your-region"
+PROFILE="foss4g_ops"
+BUCKET="your-bucket-name"
+```
+
 ## First Run
 
-### 1. Running the container
-Once configured you can run the docker-compose file as follows:
+### 5. Running the container
+Once configured you can run the container, and set the config as follows
 
 ```bash
 docker-compose run foss4g-ops
-```
-
-The container should open at a bash prompt
-
-### 2. Setting your local config
-The terraform package ships with a small shell script to configure your local environment, navigate to the ops directory:
-```
 cd ops
+. ./setenv.sh
 ```
