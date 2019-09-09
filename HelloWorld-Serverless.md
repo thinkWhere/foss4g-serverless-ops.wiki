@@ -1,5 +1,14 @@
-# Fargate Hello World
-The fargate-hello-world app demonstrates how we can upload and schedule a job
+# HelloWorld Serverless
+The helloWorld app demonstates how we can upload a docker container to AWS and run it on a cron-like schedule
+
+## Setting up the global environment
+### 1. Creating a global VPC
+We can create our VPC by running the following:
+```
+cd /ops/terraform/global/vpc
+tfinit
+terraform apply
+```
 
 
 ## Manually pushing the app to AWS ECR
