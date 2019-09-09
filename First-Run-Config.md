@@ -49,6 +49,8 @@ PROFILE="foss4g_ops"
 BUCKET="your-bucket-name"
 ```
 
+The rest of `setenv.sh` just sets up the local config read from our credentials and env_vars.ini file
+
 ## First Run
 
 ### 5. Running the container
