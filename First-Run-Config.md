@@ -1,10 +1,14 @@
 The first time you set up the container you're going to need to do the following
 
+## Configuration
+
 ### 1. Create Terraform User (IAM)
 You will need to manually setup an AWS user for Terraform, with sufficient permissions to create the necessary infrastructure.  The simplest approach is to create a Terraform user who is a member of the **AdministratorAccess** Group, otherwise you'll need to add permissions for all services individually.
 
 ### 2. Create a S3 Bucket for Terraform State
 You will also need to manually create a **versioned** S3 bucket to maintain the terraform state. It is best practice to ensure you enable versioning on the bucket so you can revert to previous versions in DR situations.
+
+Note S3 buckets must have a globally unique name, so you won't be able to use the same name as we setup in the workshop
 
 ### 3. Create a local docker.aws dir
 You will need to create a ```docker.aws``` directory one level above where you cloned the repo.  This ensures credentials don't get committed to git, but the ```docker-compose.yml``` file knows where to expect them, eg:
@@ -34,4 +38,21 @@ Finally we need to setup environment specific vars that you don't want to commit
 ```
 [foss4g_ops]
 db_appsstaging_pass = YourPasswordHere
+```
+
+## First Run
+
+### 1. Running the container
+Once configured you can run the docker-compose file as follows:
+
+```bash
+docker-compose run foss4g-ops
+```
+
+The container should open at a bash prompt
+
+### 2. Setting your local config
+The terraform package ships with a small shell script to configure your local environment, navigate to the ops directory:
+```
+cd ops
 ```
