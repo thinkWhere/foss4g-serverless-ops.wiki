@@ -1,4 +1,3 @@
-# HelloWorld Serverless
 The helloWorld app demonstates how we can upload a docker container to AWS and run it on a cron-like schedule
 
 ## Setting up the global environment
