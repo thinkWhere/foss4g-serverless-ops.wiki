@@ -28,7 +28,9 @@ terraform apply
 ```
 
 ### 5. Building our container
-The container app 
+* You can clone the app from [https://github.com/hunt3ri/fargate-hello](https://github.com/hunt3ri/fargate-hello)
+* To build `docker-compose up`
+
 
 ### 4. Manually pushing up our container
 
