@@ -18,6 +18,14 @@ tfinit
 terraform apply
 ```
 
+## Setting up the HelloWorld app
+We now need to create the infrastructure for our app to sit on
+```
+cd /ops/terraform/apps/fargate_hello
+tfinit
+terraform apply
+```
+
 
 ## Manually pushing the app to AWS ECR
 
