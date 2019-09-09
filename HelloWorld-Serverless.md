@@ -27,15 +27,16 @@ tfinit
 terraform apply
 ```
 
-### 5. Building our container
+### 4. Building our container
 * You can clone the app from [https://github.com/hunt3ri/fargate-hello](https://github.com/hunt3ri/fargate-hello)
 * To build `docker-compose up`
+* Note you'll need to modify the Slack web hook if you want to play with it yourself.
 
 
-### 4. Manually pushing up our container
+### 5. Manually pushing up our container
+Finally we need to push our container to the cloud:
 
-* Run the `apps/fargate_hello` terraform script.  This will create a new ECR Repo to host the container
-* The output of the container will include the URL of the ECR repo eg `YOUR-ACCOUNT-ID.dkr.ecr.us-east-1.amazonaws.com/fargate-hello`
+* The output of Step 3 will include the URL of the ECR repo eg `YOUR-ACCOUNT-ID.dkr.ecr.us-east-1.amazonaws.com/fargate-hello`
 * You now need to tag the local fargate-hello container using a special format so it can be uploaded to AWS:
 * ```docker tag fargate_hello:latest YOUR-ACCOUNT-ID.dkr.ecr.us-east-1.amazonaws.com/fargate-hello:latest```
 * From the terraform container we need to get a login so we can push the container to AWS:
