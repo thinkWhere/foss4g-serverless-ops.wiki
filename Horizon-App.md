@@ -42,3 +42,12 @@ cd /ops/terraform/apps/horizon_app/geoserver/global
 tfinit
 terraform apply
 ```
+
+### 5. Manually deploying Geoserver 2.15
+#### 5.1  Building Geoserver 2.15
+
+* Pull the geoserver image from thinkwhere docker hub https://hub.docker.com/r/thinkwhere/geoserver
+* `docker pull thinkwhere/geoserver:2.15`
+* Run locally to check it works `docker run --name=foss4g-geoserver -p 8080:8080 -d -t thinkwhere/geoserver:2.15`
+* Connect http://localhost:8080/geoserver/web
+    * Allow 20 seconds for container to start up
