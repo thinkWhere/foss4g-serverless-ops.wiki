@@ -62,3 +62,12 @@ terraform apply
 * Copy and paste the output and run it on the command line we can login to AWS ECR
 * Finally we can push the image to AWS
 * `docker push YOUR-ACCOUNT-ID.dkr.ecr.us-east-1.amazonaws.com/geoserver:2.15`
+
+### 6. Create Geoserver Fargate service
+Finally we can create the Geoserver fargate service now we have the Geoserver docker container available in ECR
+
+```
+cd /ops/terraform/apps/horizon_app/geoserver/fargate
+tfinit
+terraform apply
+```
