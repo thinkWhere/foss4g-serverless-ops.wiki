@@ -71,3 +71,9 @@ cd /ops/terraform/apps/horizon_app/geoserver/fargate
 tfinit
 terraform apply
 ```
+
+## Deploying the Horizon App
+
+### S3 Bucket
+
+Note that S3 names are globally unique so you must edit name of your bucket.
