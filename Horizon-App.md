@@ -17,3 +17,11 @@ cd /ops/terraform/global/iam
 tfinit
 terraform apply
 ```
+
+### 3. Create Postgres RDS DB
+A postgres database is used here to store information about the task we want to render.  However, this could as easily be pulled from a Queue.
+```
+cd /ops/terraform/global/rds
+tfinit
+terraform apply
+```
