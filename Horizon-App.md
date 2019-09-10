@@ -25,3 +25,20 @@ cd /ops/terraform/global/rds
 tfinit
 terraform apply
 ```
+
+## Setting up Serverless Geoserver
+We require Geoserver to parse the mapping data.  We set Geoserver up in 3 steps:
+
+1. Create the global infrastructure the Geoserver container will need, ECR repo and son.
+1. Manually push the Geoserver image.
+1. Finally create the AWS Fargate container. 
+
+The reason for this if we do it in one step the container will attempt to access an image from the Container Repo that doesn't yet exist and give you errors.
+
+### 4. Create Global Geoserver Infrastructure
+
+```
+cd /ops/terraform/apps/horizon_app/geoserver/global
+tfinit
+terraform apply
+```
