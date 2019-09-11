@@ -75,8 +75,29 @@ terraform apply
 ## Deploying the Horizon App
 
 ### 7. Create Viewpoint Database
-The horizon app requires a database to store the list of viewpoints that will be rendered.  To create the database run the database script from the horizon app here https://github.com/thinkWhere/foss4g-horizon-render-app/blob/master/devops/db-setup.sql againt the database you created in Step 3
+The horizon app requires a database to store the list of viewpoints that will be rendered.  To create the database run the database script from the horizon app here:
 
+https://github.com/thinkWhere/foss4g-horizon-render-app/blob/master/devops/db-setup.sql
+
+againt the database you created in Step 3
+
+### 8. Configure the Geoserver instance
+To setup your Geoserver you can edit the script here:
+
+https://github.com/thinkWhere/foss4g-horizon-render-app/blob/master/devops/geoserver-rest.sh
+
+Ensure you update:
+
+```
+GEOSERVER_URL=YOUR_URL_HERE
+DATABASE_HOST=YOUR_DB_HOST_HERE
+```
+
+To run:
+
+```
+.\geoserver-rest.sh
+```
 
 ### S3 Bucket
 
