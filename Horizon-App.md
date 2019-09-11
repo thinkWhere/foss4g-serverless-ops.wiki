@@ -74,6 +74,10 @@ terraform apply
 
 ## Deploying the Horizon App
 
+### 7. Create Viewpoint Database
+The horizon app requires a database to store the list of viewpoints that will be rendered.  To create the database run the database script from the horizon app here https://github.com/thinkWhere/foss4g-horizon-render-app/blob/master/devops/db-setup.sql againt the database you created in Step 3
+
+
 ### S3 Bucket
 
 Note that S3 names are globally unique so you must edit name of your bucket.
