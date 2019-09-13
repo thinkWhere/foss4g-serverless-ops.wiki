@@ -45,8 +45,8 @@ terraform apply
 
 ### 5. Manually deploying Geoserver 2.15
 #### 5.1  Building Geoserver 2.15
+We need to modify the standard thinkWhere/geoServer container to enable CORS for WFS request access from the web app.
 
-### New and Improved
 ```
 mkdir geoserver-cors
 cd geoserver-cors
