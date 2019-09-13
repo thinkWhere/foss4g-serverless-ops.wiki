@@ -104,7 +104,7 @@ DATABASE_HOST=YOUR_DB_HOST_HERE
 To run:
 
 ```
-.\geoserver-rest.sh
+.\devops\geoserver-rest.sh
 ```
 ### 9 Create horizon app infrastructure
 This will create the Fargate Cluster, the CloudWatch event and the S3 bucket to host the render
