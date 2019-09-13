@@ -82,6 +82,8 @@ terraform apply
 
 ## Deploying the Horizon App
 
+* Clone app from https://github.com/thinkWhere/foss4g-horizon-render-app
+
 ### 7. Create Viewpoint Database
 The horizon app requires a database to store the list of viewpoints that will be rendered.  To create the database run the database script from the horizon app here:
 
@@ -90,6 +92,8 @@ https://github.com/thinkWhere/foss4g-horizon-render-app/blob/master/devops/db-se
 againt the database you created in Step 3
 
 ### 8. Configure the Geoserver instance
+## TODO - AC To add data security steps
+
 To setup your Geoserver you can edit the script here:
 
 https://github.com/thinkWhere/foss4g-horizon-render-app/blob/master/devops/geoserver-rest.sh
@@ -117,7 +121,7 @@ terraform apply
 
 ### 10 Configure Horizon Render App to Fargate
 
-* Clone app from https://github.com/thinkWhere/foss4g-horizon-render-app
+
 * Configure `./app/config.py`
 * Manually create a IAM user for the Horzion App with full access to S3
 
