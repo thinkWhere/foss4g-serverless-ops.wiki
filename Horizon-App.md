@@ -64,7 +64,7 @@ RUN sed -i 's/<\/web-app>/<filter><filter-name>CorsFilter<\/filter-name><filter-
 
 * The output of Step 4 will include the URL of the ECR repo eg `YOUR-ACCOUNT-ID.dkr.ecr.us-east-1.amazonaws.com/geoserver`
 * You now need to tag the local Geoserver container using a special format so it can be uploaded to AWS:
-* ```docker tag thinkwhere/geoserver:2.15 YOUR-ACCOUNT-ID.dkr.ecr.us-east-1.amazonaws.com/geoserver:2.15```
+* ```docker tag geoserver-cors:2.15 YOUR-ACCOUNT-ID.dkr.ecr.us-east-1.amazonaws.com/geoserver:2.15```
 * From the terraform container we need to get a login so we can push the container to AWS:
 * `aws ecr get-login --no-include-email`
 * Copy and paste the output and run it on the command line we can login to AWS ECR
