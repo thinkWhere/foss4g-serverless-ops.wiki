@@ -98,7 +98,44 @@ To run:
 ```
 .\geoserver-rest.sh
 ```
+### 9 Create horizon app infrastructure
+This will create the Fargate Cluster, the CloudWatch event and the S3 bucket to host the render
+# TODO create variable for view bucket
+```
+cd /ops/terraform/apps/horizon_app/app
+tfinit
+terraform apply
+```
 
-### S3 Bucket
+### 10 Configure Horizon Render App to Fargate
 
-Note that S3 names are globally unique so you must edit name of your bucket.
+* Clone app from https://github.com/thinkWhere/foss4g-horizon-render-app
+* Configure `./app/config.py`
+* Manually create a IAM user for the Horzion App with full access to S3
+
+```
+    S3_ACCESS_KEY = ""
+    S3_ACCESS_SECRET_KEY = ""
+    DATABASE_CONNECTION_STRING = ""
+    VIEWER_BUCKET = ""
+    # Public bucket that thinkWhere host (temporarily) data available from Ordnance Survey
+    TERRAIN_DATA_BUCKET = ""
+```
+
+* Once configured build the container with `docker-compose build`
+
+### 11. Upload the container 
+
+* The output of Step 4 will include the URL of the ECR repo eg `YOUR-ACCOUNT-ID.dkr.ecr.us-east-1.amazonaws.com/geoserver`
+* You now need to tag the local Geoserver container using a special format so it can be uploaded to AWS:
+* ```docker tag thinkwhere/geoserver:2.15 YOUR-ACCOUNT-ID.dkr.ecr.us-east-1.amazonaws.com/geoserver:2.15```
+* From the terraform container we need to get a login so we can push the container to AWS:
+* `aws ecr get-login --no-include-email`
+* Copy and paste the output and run it on the command line we can login to AWS ECR
+* Finally we can push the image to AWS
+* `docker push YOUR-ACCOUNT-ID.dkr.ecr.us-east-1.amazonaws.com/geoserver:2.15`
+
+### 12 Deploy Horizon Web App to S3
+
+TODO AC to fill in here
+
