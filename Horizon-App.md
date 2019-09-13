@@ -46,6 +46,20 @@ terraform apply
 ### 5. Manually deploying Geoserver 2.15
 #### 5.1  Building Geoserver 2.15
 
+### New and Improved
+```
+mkdir geoserver-cors
+cd geoserver-cors
+```
+* Create a new Dockerfile with the following lines
+```
+FROM thinkwhere/geoserver:2.15
+RUN sed -i 's/<\/web-app>/<filter><filter-name>CorsFilter<\/filter-name><filter-class>org.apache.catalina.filters.CorsFilter<\/filter-class><init-param><param-name>cors.allowed.origins<\/param-name><param-value>*<\/param-value><\/init-param><\/filter><filter-mapping><filter-name>CorsFilter<\/filter-name><url-pattern>\/*<\/url-pattern><\/filter-mapping><\/web-app>/' $CATALINA_HOME/conf/web.xml
+```
+
+* To build the container `docker build . -t geoserver-cors:2.15` 
+
+### Original
 * Pull the geoserver image from thinkwhere docker hub https://hub.docker.com/r/thinkwhere/geoserver
 * `docker pull thinkwhere/geoserver:2.15`
 * Run locally to check it works `docker run --name=foss4g-geoserver -p 8080:8080 -d -t thinkwhere/geoserver:2.15`
