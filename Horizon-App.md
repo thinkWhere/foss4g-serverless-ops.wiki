@@ -58,6 +58,7 @@ RUN sed -i 's/<\/web-app>/<filter><filter-name>CorsFilter<\/filter-name><filter-
 ```
 
 * To build the container `docker build . -t geoserver-cors:2.15` 
+* Run locally to check it works `docker run --name=foss4g-geoserver -p 8080:8080 -d -t geoserver-cors:2.15`
 
 ### Original
 * Pull the geoserver image from thinkwhere docker hub https://hub.docker.com/r/thinkwhere/geoserver
