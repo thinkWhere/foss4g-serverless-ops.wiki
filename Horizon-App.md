@@ -112,7 +112,7 @@ To run:
 ```
 ### 9 Create horizon app infrastructure
 This will create the Fargate Cluster, the CloudWatch event and the S3 bucket to host the render
-# TODO create variable for view bucket
+
 ```
 cd /ops/terraform/apps/horizon_app/app
 tfinit
@@ -121,17 +121,26 @@ terraform apply
 
 ### 10 Configure Horizon Render App to Fargate
 
-
+* Open the horizon app that you cloned from github
 * Configure `./app/config.py`
-* Manually create a IAM user for the Horzion App with full access to S3
+* Manually create a IAM user for the Horzion App with full access to S3.  Use the users keys to set the S3_ACCESS_KEY and the S3_ACCESS_SECRET_KEY
+* Set the DATABASE_CONNECTION_STRING.host to be the hostname of the database you created in Step 7.  This can be grabbed from the RDS console
+* Set the VIEWER_BUCKET to be the name of the bucket you created in Step 9
+* Finally the TERRAIN_DATA_BUCKET is a public bucket we are hosting with the Terrain 50 data inside it.
 
 ```
     S3_ACCESS_KEY = ""
     S3_ACCESS_SECRET_KEY = ""
-    DATABASE_CONNECTION_STRING = ""
+    DATABASE_CONNECTION_STRING = """
+        host='YOUR-RDS-HOST'
+        port='5432'
+        dbname='appsstaging'
+        user='viewpoint_user'
+        password='viewpoint'
+        """
     VIEWER_BUCKET = ""
     # Public bucket that thinkWhere host (temporarily) data available from Ordnance Survey
-    TERRAIN_DATA_BUCKET = ""
+    TERRAIN_DATA_BUCKET = "ac-foss4g-terrain-data"
 ```
 
 * Once configured build the container with `docker-compose build`
