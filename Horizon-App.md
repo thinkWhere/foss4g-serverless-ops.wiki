@@ -147,14 +147,14 @@ terraform apply
 
 ### 11. Upload the container 
 
-* The output of Step 4 will include the URL of the ECR repo eg `YOUR-ACCOUNT-ID.dkr.ecr.us-east-1.amazonaws.com/geoserver`
-* You now need to tag the local Geoserver container using a special format so it can be uploaded to AWS:
-* ```docker tag thinkwhere/geoserver:2.15 YOUR-ACCOUNT-ID.dkr.ecr.us-east-1.amazonaws.com/geoserver:2.15```
+* The output of Step 9 will include the URL of the ECR repo eg `YOUR-ACCOUNT-ID.dkr.ecr.us-east-1.amazonaws.com/horizon-app`
+* You now need to tag the local horizon-app container using a special format so it can be uploaded to AWS:
+* ```docker tag horizon-app:latest YOUR-ACCOUNT-ID.dkr.ecr.us-east-1.amazonaws.com/horizon-app:latest```
 * From the terraform container we need to get a login so we can push the container to AWS:
 * `aws ecr get-login --no-include-email`
 * Copy and paste the output and run it on the command line we can login to AWS ECR
 * Finally we can push the image to AWS
-* `docker push YOUR-ACCOUNT-ID.dkr.ecr.us-east-1.amazonaws.com/geoserver:2.15`
+* `docker push YOUR-ACCOUNT-ID.dkr.ecr.us-east-1.amazonaws.com/horizon-app:latest`
 
 ### 12 Deploy Horizon Web App to S3
 
