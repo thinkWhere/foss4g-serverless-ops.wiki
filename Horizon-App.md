@@ -159,6 +159,7 @@ terraform apply
 
 * Download the web app code from
   * https://github.com/thinkWhere/foss4g-horizon-web-app
+  * Edit line 8 in the map.html file to refer to your geoserver URL
 * Navigate to your S3 bucket which is hosting your generated horizon data the AWS Console
 * Select "Upload" and upload files map.html, viewpoint.html, and style.css into the root
 * Select each file and "Make Public" to allow web access to the files
