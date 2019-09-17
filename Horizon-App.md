@@ -157,5 +157,13 @@ terraform apply
 
 ### 12 Deploy Horizon Web App to S3
 
-TODO AC to fill in here
+* Download the web app code from
+**https://github.com/thinkWhere/foss4g-horizon-web-app
+* Navigate to your S3 bucket which is hosting your generated horizon data the AWS Console
+* Select "Upload" and upload files map.html, viewpoint.html, and style.css into the root
+* Select each file and "Make Public" to allow web access to the files
+* Navigate to the "data" folder, and upload files dem.jpg, and peaks.geojson
+* Again, these files need to be made public
+* Select the map.html file, and click on the url to view in a browser!
+
 
