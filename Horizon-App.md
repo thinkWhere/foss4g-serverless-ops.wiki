@@ -167,4 +167,20 @@ terraform apply
   * Again, these files need to be made public
   * Select the map.html file, and click on the url to view in a browser!
 
+### 13 Destroying are app and infrastructure
+At the end of the process you'll want to tear down the app and infrastructure we created so we don't have to pay for it.  This is down with `terraform destroy` as follows:
 
+```
+cd /ops/terraform/apps/horizon_app/app
+terraform destroy
+cd /ops/terraform/apps/horizon_app/geoserver/fargate
+terraform destroy
+cd /ops/terraform/apps/horizon_app/geoserver/global
+terraform destroy
+cd /ops/terraform/global/rds
+terraform destroy
+cd /ops/terraform/global/iam
+terraform destroy
+cd /ops/terraform/global/vpc
+terraform destroy
+```
